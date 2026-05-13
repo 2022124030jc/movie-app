@@ -1,0 +1,32 @@
+<view class="comment-item">
+  <view class="comment-header">
+    <view class="user-info">
+      <image class="avatar avatar-sm" src="{{comment.userAvatar}}" mode="aspectFill" />
+      <view class="user-details">
+        <text class="username">{{comment.username}}</text>
+        <text class="time text-gray text-sm">{{formatTime(comment.createTime)}}</text>
+      </view>
+    </view>
+    <rating-stars
+      wx:if="{{comment.rating}}"
+      score="{{comment.rating}}"
+      size="small"
+      readonly
+    />
+  </view>
+
+  <view class="comment-content">
+    <text>{{comment.content}}</text>
+  </view>
+
+  <view class="comment-actions" wx:if="{{showActions}}">
+    <view class="action-item" bindtap="onLike">
+      <text class="icon {{isLiked ? 'liked' : ''}}">{{isLiked ? '❤' : '♡'}}</text>
+      <text class="action-text">{{likeCount > 0 ? likeCount : '点赞'}}</text>
+    </view>
+    <view class="action-item" wx:if="{{canDelete}}" bindtap="onDelete">
+      <text class="icon">🗑</text>
+      <text class="action-text">删除</text>
+    </view>
+  </view>
+</view>

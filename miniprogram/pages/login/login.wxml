@@ -1,0 +1,52 @@
+<view class="page-login">
+  <view class="login-content">
+    <view class="logo-section">
+      <view class="logo-circle">
+        <text class="logo-text">🎬</text>
+      </view>
+      <text class="app-name">影视推荐</text>
+      <text class="app-desc text-gray">发现好电影，记录好心情</text>
+    </view>
+
+    <view class="form-section">
+      <view class="input-group">
+        <text class="input-icon">👤</text>
+        <input
+          class="input-field"
+          type="text"
+          placeholder="请输入用户名"
+          value="{{username}}"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="input-group">
+        <text class="input-icon">🔒</text>
+        <input
+          class="input-field"
+          password
+          placeholder="请输入密码"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+    </view>
+
+    <view class="login-actions">
+      <button
+        class="btn-login"
+        bindtap="onLogin"
+        loading="{{isLoggingIn}}"
+        disabled="{{isLoggingIn}}"
+      >登录</button>
+
+      <view class="register-link" bindtap="onRegister">
+        <text>还没有账号？立即注册</text>
+      </view>
+
+      <view class="skip-link" bindtap="onSkip">
+        <text>暂不登录，先逛逛</text>
+      </view>
+    </view>
+  </view>
+</view>

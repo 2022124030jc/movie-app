@@ -1,0 +1,32 @@
+# Compiled binary
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+server/logs/
+
+# Temp / test data
+server/temp/
+server/temp_data/
+
+# Claude Code local settings
+.claude/
+
+# Paper diagrams (not project source)
+论文图表/
+论文图表.zip
+
+# Backup files
+*.backup
+
+# Environment / sensitive config
+server/config.yaml

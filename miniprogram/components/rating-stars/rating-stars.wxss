@@ -1,0 +1,52 @@
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.star {
+  color: #e94560;
+  line-height: 1;
+  text-shadow: 0 1rpx 2rpx rgba(233, 69, 96, 0.2);
+}
+
+.star.empty {
+  color: #c8c8c8;
+}
+
+.star.half {
+  position: relative;
+}
+
+.star.half .icon-star-half {
+  background: linear-gradient(90deg, #e94560 50%, #c8c8c8 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.size-small .star {
+  font-size: 24rpx;
+}
+
+.size-medium .star {
+  font-size: 32rpx;
+}
+
+.size-large .star {
+  font-size: 40rpx;
+}
+
+.score-text {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.size-small .score-text {
+  font-size: 20rpx;
+}
+
+.size-large .score-text {
+  font-size: 28rpx;
+}

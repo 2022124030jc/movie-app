@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="header">
+    <text class="title">评论管理</text>
+    <text class="subtitle">共 {{total}} 条评论</text>
+  </view>
+
+  <view class="comment-list">
+    <view class="comment-card" wx:for="{{comments}}" wx:key="id">
+      <view class="comment-header">
+        <view class="user-info">
+          <image class="avatar" src="{{item.user.avatar_url || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+          <view class="user-meta">
+            <text class="nickname">{{item.user.nickname || '用户'}}</text>
+            <text class="movie-title">评论了《{{item.movie.title || '未知电影'}}》</text>
+          </view>
+        </view>
+        <view class="rating" wx:if="{{item.rating}}">
+          <text class="star">★</text>
+          <text class="score">{{item.rating}}</text>
+        </view>
+      </view>
+
+      <view class="comment-content">
+        <text>{{item.content}}</text>
+      </view>
+
+      <view class="comment-footer">
+        <text class="time">{{item.created_at}}</text>
+        <view class="delete-btn" bindtap="deleteComment" data-id="{{item.id}}" data-index="{{index}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && comments.length === 0}}">
+    <text>暂无评论</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && comments.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>

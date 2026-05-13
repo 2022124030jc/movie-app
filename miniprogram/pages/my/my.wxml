@@ -1,0 +1,131 @@
+<view class="page-my">
+  <!-- 用户信息区 -->
+  <view class="user-header">
+    <view class="user-info" wx:if="{{isLoggedIn && userInfo}}">
+      <view class="user-avatar avatar-lg default-avatar">
+        <text>👤</text>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickname || '影迷用户'}}</text>
+        <text class="user-id text-sm text-gray">ID: {{userInfo.id}}</text>
+      </view>
+    </view>
+    <view class="user-info" wx:else bindtap="onLogin">
+      <view class="user-avatar avatar-lg default-avatar">
+        <text>👤</text>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">点击登录</text>
+        <text class="user-id text-sm text-gray">登录后享受更多功能</text>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="user-stats" wx:if="{{isLoggedIn}}">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.favoriteCount}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.ratingCount}}</text>
+        <text class="stat-label">评分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section" wx:if="{{isLoggedIn}}">
+    <view class="menu-item tap-feedback" bindtap="goToPreference">
+      <text class="menu-icon">🎯</text>
+      <text class="menu-text">偏好设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 管理入口 -->
+  <view class="menu-section" wx:if="{{isAdmin}}">
+    <view class="menu-header">管理后台</view>
+    <view class="menu-item tap-feedback" bindtap="goToAdmin" data-page="movie-manage">
+      <text class="menu-icon">🎬</text>
+      <text class="menu-text">电影管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item tap-feedback" bindtap="goToAdmin" data-page="comment-manage">
+      <text class="menu-icon">💬</text>
+      <text class="menu-text">评论管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item tap-feedback" bindtap="goToAdmin" data-page="tmdb-sync">
+      <text class="menu-icon">🔄</text>
+      <text class="menu-text">TMDB 同步</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 我的内容 -->
+  <view class="content-section" wx:if="{{isLoggedIn}}">
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'favorites' ? 'active' : ''}}" bindtap="onTabChange" data-tab="favorites">
+        我的收藏
+      </view>
+      <view class="tab-item {{activeTab === 'ratings' ? 'active' : ''}}" bindtap="onTabChange" data-tab="ratings">
+        我的评分
+      </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view class="list-content" wx:if="{{activeTab === 'favorites'}}">
+      <view class="movie-list-item tap-feedback" wx:for="{{favorites}}" wx:key="id" bindtap="onMovieTap" data-id="{{item.movie_id || (item.movie && item.movie.id)}}">
+        <image class="item-poster" src="{{item.poster_url || (item.movie && item.movie.poster_path)}}" mode="aspectFill" lazy-load />
+        <view class="item-info">
+          <text class="item-title text-ellipsis">{{item.title || (item.movie && item.movie.title)}}</text>
+          <text class="item-meta text-sm text-gray">{{item.year || (item.movie && item.movie.year)}}</text>
+          <view class="item-rating" wx:if="{{item.rating}}">
+            <text class="item-score">{{item.rating}}</text>
+            <text class="text-sm text-gray">分</text>
+          </view>
+        </view>
+      </view>
+      <view class="loading-more" wx:if="{{isLoading}}">
+        <view class="loading-dot"><view></view><view></view><view></view></view>
+        <text>加载中</text>
+      </view>
+      <view class="loading-more" wx:if="{{!favHasMore && favorites.length > 0}}">没有更多了</view>
+      <view class="empty-state" wx:if="{{!isLoading && favorites.length === 0}}">
+        <text class="empty-icon">❤️</text>
+        <text class="empty-title">暂无收藏</text>
+        <text class="empty-desc">去发现好电影吧</text>
+      </view>
+    </view>
+
+    <!-- 评分列表 -->
+    <view class="list-content" wx:if="{{activeTab === 'ratings'}}">
+      <view class="movie-list-item tap-feedback" wx:for="{{ratings}}" wx:key="id" bindtap="onMovieTap" data-id="{{item.movie_id || (item.movie && item.movie.id)}}">
+        <image class="item-poster" src="{{item.poster_url || (item.movie && item.movie.poster_path)}}" mode="aspectFill" lazy-load />
+        <view class="item-info">
+          <text class="item-title text-ellipsis">{{item.title || (item.movie && item.movie.title)}}</text>
+          <text class="item-meta text-sm text-gray">{{item.year || (item.movie && item.movie.year)}}</text>
+          <view class="item-rating">
+            <text class="item-score">{{item.score || item.rating}}</text>
+            <text class="text-sm text-gray">/ 10 · 我的评分</text>
+          </view>
+        </view>
+      </view>
+      <view class="loading-more" wx:if="{{isLoading}}">
+        <view class="loading-dot"><view></view><view></view><view></view></view>
+        <text>加载中</text>
+      </view>
+      <view class="loading-more" wx:if="{{!ratingHasMore && ratings.length > 0}}">没有更多了</view>
+      <view class="empty-state" wx:if="{{!isLoading && ratings.length === 0}}">
+        <text class="empty-icon">⭐</text>
+        <text class="empty-title">暂无评分记录</text>
+        <text class="empty-desc">看完电影记得评分哦</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <view class="btn-logout" bindtap="onLogout">退出登录</view>
+  </view>
+</view>

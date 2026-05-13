@@ -1,0 +1,14 @@
+<view class="rating-stars size-{{size}}">
+  <view
+    class="star {{item}}"
+    wx:for="{{stars}}"
+    wx:key="index"
+    data-index="{{index}}"
+    bindtap="onStarTap"
+  >
+    <text class="icon-star-full" wx:if="{{item === 'full'}}">★</text>
+    <text class="icon-star-half" wx:elif="{{item === 'half'}}">★</text>
+    <text class="icon-star-empty" wx:else>☆</text>
+  </view>
+  <text class="score-text" wx:if="{{internalScore > 0}}">{{internalScore}}</text>
+</view>

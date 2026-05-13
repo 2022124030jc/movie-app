@@ -1,0 +1,32 @@
+<view class="admin-page">
+  <view class="page-header">
+    <text class="page-title">电影管理</text>
+    <text class="total-count">共 {{total}} 部</text>
+  </view>
+
+  <view class="movie-list">
+    <view class="movie-item" wx:for="{{movies}}" wx:key="id">
+      <image class="movie-poster" src="{{item.posterUrl || item.poster_url}}" mode="aspectFill" bindtap="goToDetail" data-id="{{item.id}}" />
+      <view class="movie-info" bindtap="goToDetail" data-id="{{item.id}}">
+        <text class="movie-title">{{item.title}}</text>
+        <text class="movie-meta">{{item.year || ''}} · {{item.genreNames || ''}}</text>
+        <text class="movie-rating">评分: {{item.localRating || item.local_rating || '-'}}</text>
+      </view>
+      <view class="movie-actions">
+        <view class="action-btn delete-btn" bindtap="deleteMovie" data-id="{{item.id}}" data-title="{{item.title}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  <view class="no-more" wx:if="{{!hasMore && movies.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+  <view class="empty" wx:if="{{!loading && movies.length === 0}}">
+    <text>暂无电影数据</text>
+  </view>
+</view>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>标签显示测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .genre-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .genre-scroll {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .genre-group {
+            display: flex;
+            align-items: center;
+            background: #f8f8f8;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin-right: 16px;
+        }
+        .genre-group:first-child {
+            background: #fff4f4;
+        }
+        .genre-group:nth-child(2) {
+            background: #f0f8ff;
+        }
+        .genre-group-title {
+            font-size: 14px;
+            color: #666;
+            margin-right: 12px;
+        }
+        .genre-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-right: 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #666;
+            background: #f5f5f5;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .genre-tag.active {
+            background: #e94560;
+            color: #fff;
+        }
+        .genre-tag:hover {
+            background: #e0e0e0;
+        }
+        .genre-tag.active:hover {
+            background: #d63552;
+        }
+    </style>
+</head>
+<body>
+    <h1>电影标签显示测试</h1>
+    
+    <div class="genre-section">
+        <h3>分类标签</h3>
+        <div class="genre-scroll">
+            <div class="genre-tag active">全部</div>
+            
+            <div class="genre-group">
+                <span class="genre-group-title">主要类型</span>
+                <div class="genre-tag">剧情</div>
+                <div class="genre-tag">喜剧</div>
+                <div class="genre-tag">惊悚</div>
+                <div class="genre-tag">动作</div>
+                <div class="genre-tag">科幻</div>
+                <div class="genre-tag">爱情</div>
+                <div class="genre-tag">冒险</div>
+            </div>
+            
+            <div class="genre-group">
+                <span class="genre-group-title">其他类型</span>
+                <div class="genre-tag">犯罪</div>
+                <div class="genre-tag">恐怖</div>
+                <div class="genre-tag">奇幻</div>
+                <div class="genre-tag">悬疑</div>
+                <div class="genre-tag">动画</div>
+                <div class="genre-tag">纪录片</div>
+                <div class="genre-tag">战争</div>
+                <div class="genre-tag">音乐</div>
+                <div class="genre-tag">西部</div>
+                <div class="genre-tag">黑色电影</div>
+                <div class="genre-tag">儿童</div>
+                <div class="genre-tag">家庭</div>
+                <div class="genre-tag">历史</div>
+                <div class="genre-tag">纪录</div>
+                <div class="genre-tag">电视电影</div>
+                <div class="genre-tag">IMAX</div>
+                <div class="genre-tag">无</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟标签点击效果
+        document.querySelectorAll('.genre-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                // 移除所有active类
+                document.querySelectorAll('.genre-tag').forEach(t => t.classList.remove('active'));
+                // 添加active类到当前标签
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

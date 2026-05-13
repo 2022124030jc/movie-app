@@ -1,0 +1,98 @@
+<view class="page-index">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goToSearch">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索电影、演员、导演</text>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section" wx:if="{{isLoadingPopular}}">
+    <view class="section-header">
+      <text class="section-title">热门推荐</text>
+    </view>
+    <view class="horizontal-scroll">
+      <view class="scroll-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="skeleton scroll-poster"></view>
+        <view class="skeleton" style="width:160rpx;height:28rpx;margin-top:12rpx;"></view>
+      </view>
+    </view>
+  </view>
+  <view class="section" wx:elif="{{popularMovies.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">热门推荐</text>
+      <text class="section-more" bindtap="goToMore" data-type="popular">更多 ></text>
+    </view>
+    <scroll-view class="horizontal-scroll" scroll-x enable-flex>
+      <view class="scroll-item" wx:for="{{popularMovies}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="scroll-poster" src="{{item.poster_url}}" mode="aspectFill" lazy-load />
+        <text class="scroll-title text-ellipsis">{{item.title}}</text>
+        <text class="scroll-score">{{item.vote_average > 0 ? item.vote_average + '分' : '暂无评分'}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 最新上映 -->
+  <view class="section" wx:if="{{isLoadingLatest}}">
+    <view class="section-header">
+      <text class="section-title">最新上映</text>
+    </view>
+    <view class="horizontal-scroll">
+      <view class="scroll-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="skeleton scroll-poster"></view>
+        <view class="skeleton" style="width:160rpx;height:28rpx;margin-top:12rpx;"></view>
+      </view>
+    </view>
+  </view>
+  <view class="section" wx:elif="{{latestMovies.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最新上映</text>
+      <text class="section-more" bindtap="goToMore" data-type="latest">更多 ></text>
+    </view>
+    <scroll-view class="horizontal-scroll" scroll-x enable-flex>
+      <view class="scroll-item" wx:for="{{latestMovies}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="scroll-poster" src="{{item.poster_url}}" mode="aspectFill" lazy-load />
+        <text class="scroll-title text-ellipsis">{{item.title}}</text>
+        <text class="scroll-score">{{item.vote_average > 0 ? item.vote_average + '分' : '暂无评分'}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 为你推荐 / 猜你喜欢 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">{{isLoggedIn ? '为你推荐' : '猜你喜欢'}}</text>
+    </view>
+
+    <!-- 首屏骨架屏 -->
+    <view class="movie-grid skeleton-grid" wx:if="{{isLoading && recommendations.length === 0}}">
+      <view class="skeleton-card" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this">
+        <view class="skeleton skeleton-poster-area"></view>
+        <view class="skeleton skeleton-title-area"></view>
+        <view class="skeleton skeleton-meta-area"></view>
+      </view>
+    </view>
+
+    <!-- 真实数据 -->
+    <view class="movie-grid" wx:else>
+      <view class="movie-grid-item" wx:for="{{recommendations}}" wx:key="id">
+        <movie-card movie="{{item}}" />
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{isLoading && recommendations.length > 0}}">
+      <view class="loading-dot"><view></view><view></view><view></view></view>
+      <text>加载中</text>
+    </view>
+    <view class="loading-more" wx:if="{{!hasMore && recommendations.length > 0}}">没有更多了</view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && recommendations.length === 0}}">
+      <text class="empty-icon">🎬</text>
+      <text class="empty-title">暂无推荐数据</text>
+      <text class="empty-desc">下拉刷新试试</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="preference-page">
+  <view class="header">
+    <text class="title">选择你喜欢的电影类型</text>
+    <text class="subtitle">至少选择 {{minSelect}} 个，帮助我们为你推荐好片</text>
+  </view>
+
+  <view class="genre-grid" wx:if="{{!loading}}">
+    <view
+      class="genre-item {{item.selected ? 'selected' : ''}}"
+      wx:for="{{genres}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="toggleGenre"
+    >
+      <text class="genre-name">{{item.name}}</text>
+      <view class="check-icon" wx:if="{{item.selected}}">✓</view>
+    </view>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="bottom-bar">
+    <text class="selected-count">已选 {{selectedIds.length}} 个</text>
+    <button
+      class="submit-btn {{selectedIds.length >= minSelect ? 'active' : ''}}"
+      disabled="{{selectedIds.length < minSelect || submitting}}"
+      bindtap="submitPreference"
+      loading="{{submitting}}"
+    >
+      完成选择
+    </button>
+  </view>
+</view>

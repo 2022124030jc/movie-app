@@ -1,0 +1,422 @@
+.page-detail {
+  padding-bottom: 40rpx;
+}
+
+.loading-page {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 60vh;
+}
+
+/* 骨架屏 - 详情页 */
+.skeleton-detail {
+  background: #f5f5f5;
+}
+
+.skeleton-hero-bg {
+  width: 100%;
+  height: 500rpx;
+  border-radius: 0;
+}
+
+.skeleton-hero-content {
+  display: flex;
+  padding: 0 30rpx;
+  margin-top: -200rpx;
+  position: relative;
+  gap: 24rpx;
+}
+
+.skeleton-hero-poster {
+  width: 240rpx;
+  height: 340rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.skeleton-hero-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.skeleton-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-top: 16rpx;
+}
+
+.skeleton-score-area {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin: 20rpx auto 0;
+}
+
+/* 顶部海报区 */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 500rpx;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 26, 46, 0.3) 0%,
+    rgba(26, 26, 46, 0.6) 40%,
+    rgba(26, 26, 46, 0.92) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  padding: 40rpx 30rpx;
+  gap: 24rpx;
+}
+
+.movie-poster {
+  width: 240rpx;
+  height: 340rpx;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.4);
+}
+
+.movie-brief {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10rpx;
+}
+
+.movie-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.movie-original-title {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.movie-meta {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.movie-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 6rpx;
+}
+
+/* 评分区 */
+.section {
+  padding: 30rpx;
+  background: #fff;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.rating-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.rating-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.rating-score {
+  display: flex;
+  align-items: baseline;
+}
+
+.score-number {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #e94560;
+}
+
+.score-total {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.rating-count {
+  margin-top: 4rpx;
+}
+
+.rating-actions {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+  width: 100%;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1.5;
+  transition: transform 0.2s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.92);
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.active {
+  color: #e94560;
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.share-btn {
+  background: none !important;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+/* 简介 */
+.movie-overview {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* 演职人员 */
+.cast-scroll {
+  white-space: nowrap;
+}
+
+.cast-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140rpx;
+  margin-right: 20rpx;
+}
+
+.cast-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-bottom: 10rpx;
+  background: #f0f0f0;
+}
+
+.cast-name {
+  font-size: 24rpx;
+  color: #333;
+  max-width: 140rpx;
+  text-align: center;
+}
+
+.cast-role {
+  max-width: 140rpx;
+  text-align: center;
+}
+
+/* 影片信息 */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.info-item {
+  display: flex;
+  font-size: 26rpx;
+}
+
+.info-label {
+  color: #999;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #333;
+  flex: 1;
+}
+
+/* 评论输入 */
+.comment-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 12rpx 12rpx 12rpx 24rpx;
+  margin-bottom: 30rpx;
+  gap: 12rpx;
+  border: 2rpx solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.comment-input-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.comment-input {
+  flex: 1;
+  font-size: 26rpx;
+  height: 56rpx;
+}
+
+.comment-submit {
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: #999;
+  background: #e8e8e8;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.comment-submit.active {
+  background: #e94560;
+  color: #fff;
+}
+
+/* 评分弹窗 */
+.rating-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: modal-fade-in 0.3s ease forwards;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop-in {
+  from {
+    transform: scale(0.85) translateY(30rpx);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.rating-modal-content {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-movie-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.modal-stars {
+  padding: 20rpx 0;
+}
+
+.modal-score-text {
+  font-size: 28rpx;
+  color: #e94560;
+  font-weight: bold;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 30rpx;
+  width: 100%;
+  margin-top: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.modal-btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #e94560, #c23152);
+  color: #fff;
+}

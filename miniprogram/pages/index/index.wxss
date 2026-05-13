@@ -1,0 +1,144 @@
+.page-index {
+  padding-bottom: 20rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 30rpx;
+  background: #1a1a2e;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 40rpx;
+  padding: 16rpx 30rpx;
+  gap: 16rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-icon {
+  font-size: 28rpx;
+}
+
+.search-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 26rpx;
+}
+
+/* 区块 */
+.section {
+  margin-top: 20rpx;
+  padding: 0 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  transition: background 0.2s;
+}
+
+.section-more:active {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* 横向滚动 */
+.horizontal-scroll {
+  white-space: nowrap;
+  margin: 0 -30rpx;
+  padding: 0 30rpx;
+}
+
+.scroll-item {
+  display: inline-block;
+  width: 220rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+  transition: transform 0.2s ease;
+}
+
+.scroll-item:active {
+  transform: scale(0.96);
+}
+
+.scroll-poster {
+  width: 220rpx;
+  height: 300rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+}
+
+.scroll-title {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-top: 12rpx;
+  width: 220rpx;
+}
+
+.scroll-score {
+  font-size: 22rpx;
+  color: #e94560;
+  font-weight: bold;
+}
+
+/* 电影网格 */
+.movie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.movie-grid-item {
+  width: calc(50% - 10rpx);
+}
+
+/* 骨架屏 */
+.skeleton-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.skeleton-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  padding-bottom: 20rpx;
+}
+
+.skeleton-poster-area {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 0;
+}
+
+.skeleton-title-area {
+  width: 60%;
+  height: 28rpx;
+  margin: 20rpx 20rpx 0;
+}
+
+.skeleton-meta-area {
+  width: 40%;
+  height: 24rpx;
+  margin: 12rpx 20rpx 0;
+}

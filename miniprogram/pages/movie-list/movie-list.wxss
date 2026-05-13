@@ -1,0 +1,178 @@
+.page-movie-list {
+  padding-bottom: 20rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  gap: 20rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 14rpx 24rpx;
+  gap: 12rpx;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.search-focused {
+  background: #fff;
+  border-color: rgba(233, 69, 96, 0.3);
+  box-shadow: 0 0 0 4rpx rgba(233, 69, 96, 0.08);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.search-placeholder {
+  color: #999;
+}
+
+.search-clear {
+  font-size: 28rpx;
+  color: #999;
+  flex-shrink: 0;
+  padding: 0 8rpx;
+}
+
+.search-cancel {
+  font-size: 28rpx;
+  color: #e94560;
+  flex-shrink: 0;
+}
+
+/* 分类标签 */
+.genre-section {
+  background: #fff;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.genre-scroll {
+  white-space: nowrap;
+  padding: 0 30rpx;
+}
+
+.genre-tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+  background: #f5f5f5;
+  transition: background 0.3s ease, color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.genre-tag.active {
+  background: #e94560;
+  color: #fff;
+}
+
+/* 标签分组 */
+.genre-group {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+}
+
+.genre-group-title {
+  font-size: 22rpx;
+  color: #999;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 优化标签显示 */
+.genre-scroll {
+  display: flex;
+  align-items: center;
+}
+
+.genre-group {
+  display: flex;
+  align-items: center;
+  background: #f8f8f8;
+  padding: 8rpx 12rpx;
+  border-radius: 20rpx;
+  margin-right: 16rpx;
+}
+
+.genre-group:first-child {
+  background: #fff4f4;
+}
+
+.genre-group:nth-child(2) {
+  background: #f0f8ff;
+}
+
+/* 排序 */
+.sort-bar {
+  display: flex;
+  padding: 20rpx 30rpx;
+  gap: 30rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.sort-item {
+  font-size: 26rpx;
+  color: #666;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.sort-item.active {
+  color: #e94560;
+  font-weight: bold;
+}
+
+.sort-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30rpx;
+  height: 4rpx;
+  background: #e94560;
+  border-radius: 2rpx;
+  animation: sort-underline-in 0.25s ease-out;
+}
+
+@keyframes sort-underline-in {
+  from { width: 0; opacity: 0; }
+  to { width: 30rpx; opacity: 1; }
+}
+
+/* 电影网格 */
+.movie-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.movie-grid-item {
+  width: calc(50% - 10rpx);
+}

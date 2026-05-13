@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "影库",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "movie-card": "/components/movie-card/movie-card"
+  }
+}

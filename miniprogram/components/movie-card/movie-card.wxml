@@ -1,0 +1,25 @@
+<view class="movie-card tap-feedback" bindtap="onTap">
+  <view class="movie-poster">
+    <image
+      src="{{movie.poster_url || movie.posterUrl || movie.poster_path || movie.posterPath}}"
+      mode="aspectFill"
+      binderror="onError"
+      lazy-load
+    />
+    <view class="movie-score" wx:if="{{showRating && (movie.vote_average || movie.averageScore)}}">
+      <text>{{movie.vote_average || movie.averageScore}}</text>
+    </view>
+  </view>
+  <view class="movie-info">
+    <view class="movie-title text-ellipsis">{{movie.title}}</view>
+    <view class="movie-meta text-ellipsis text-gray text-sm">
+      {{movie.year || movie.releaseYear}} · {{movie.genres}}
+    </view>
+    <rating-stars
+      wx:if="{{showRating && (movie.vote_average || movie.averageScore)}}"
+      score="{{movie.vote_average || movie.averageScore}}"
+      size="small"
+      readonly
+    />
+  </view>
+</view>

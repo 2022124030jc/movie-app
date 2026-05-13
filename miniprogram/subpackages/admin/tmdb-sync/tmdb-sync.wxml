@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索TMDB电影..." value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" />
+    <button class="search-btn" bindtap="onSearch" disabled="{{loading}}">搜索</button>
+  </view>
+
+  <!-- 批量操作栏 -->
+  <view class="batch-bar" wx:if="{{results.length > 0}}">
+    <button class="select-all-btn" bindtap="selectAll">
+      {{selectedIds.length === results.length ? '取消全选' : '全选'}}
+    </button>
+    <button class="batch-sync-btn" bindtap="batchSync" disabled="{{syncing || selectedIds.length === 0}}">
+      批量同步 ({{selectedIds.length}})
+    </button>
+  </view>
+
+  <!-- 电影列表 -->
+  <view class="movie-list">
+    <view class="movie-card {{selectedIds.indexOf(item.id) > -1 ? 'selected' : ''}}" wx:for="{{results}}" wx:key="id">
+      <view class="checkbox" bindtap="toggleSelect" data-id="{{item.id}}">
+        <view class="checkbox-inner {{selectedIds.indexOf(item.id) > -1 ? 'checked' : ''}}">✓</view>
+      </view>
+      <image class="poster" src="https://image.tmdb.org/t/p/w200{{item.poster_path}}" mode="aspectFill" wx:if="{{item.poster_path}}" />
+      <view class="no-poster" wx:else>无海报</view>
+      <view class="info">
+        <text class="title">{{item.title}}</text>
+        <text class="original-title" wx:if="{{item.original_title !== item.title}}">{{item.original_title}}</text>
+        <view class="meta">
+          <text class="date">{{item.release_date || '未知'}}</text>
+          <text class="rating">⭐ {{item.vote_average || '-'}}</text>
+        </view>
+        <text class="overview">{{item.overview || '暂无简介'}}</text>
+      </view>
+      <button class="sync-btn" bindtap="syncSingle" data-id="{{item.id}}">同步</button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>搜索中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{searched && !loading && results.length === 0}}">
+    <text>未找到相关电影</text>
+  </view>
+</view>

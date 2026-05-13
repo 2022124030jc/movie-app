@@ -1,0 +1,95 @@
+<view class="page-movie-list">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap {{isSearching ? 'search-focused' : ''}}">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索电影、演员、导演"
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        bindfocus="onSearchFocus"
+        focus="{{isSearching}}"
+      />
+      <text
+        class="search-clear"
+        wx:if="{{searchKeyword}}"
+        bindtap="onSearchClear"
+      >✕</text>
+    </view>
+    <text
+      class="search-cancel"
+      wx:if="{{isSearching}}"
+      bindtap="onSearchCancel"
+    >取消</text>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="genre-section" wx:if="{{!isSearching}}">
+    <scroll-view class="genre-scroll" scroll-x enable-flex>
+      <view
+        class="genre-tag {{selectedGenreId === 0 ? 'active' : ''}}"
+        bindtap="onGenreSelect"
+        data-genreid="0"
+      >全部</view>
+      
+      <!-- 主要类型（常用） -->
+      <view class="genre-group">
+        <text class="genre-group-title">主要类型</text>
+        <view
+          class="genre-tag {{selectedGenreId === item.id ? 'active' : ''}}"
+          wx:for="{{mainGenres}}"
+          wx:key="id"
+          bindtap="onGenreSelect"
+          data-genreid="{{item.id}}"
+        >{{item.name}}</view>
+      </view>
+      
+      <!-- 其他类型 -->
+      <view class="genre-group">
+        <text class="genre-group-title">其他类型</text>
+        <view
+          class="genre-tag {{selectedGenreId === item.id ? 'active' : ''}}"
+          wx:for="{{otherGenres}}"
+          wx:key="id"
+          bindtap="onGenreSelect"
+          data-genreid="{{item.id}}"
+        >{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 排序 -->
+  <view class="sort-bar" wx:if="{{!isSearching}}">
+    <view
+      class="sort-item {{sortBy === item.value ? 'active' : ''}}"
+      wx:for="{{sortOptions}}"
+      wx:key="value"
+      bindtap="onSortChange"
+      data-sort="{{item.value}}"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 电影列表 -->
+  <view class="movie-grid">
+    <view class="movie-grid-item" wx:for="{{movieList}}" wx:key="id">
+      <movie-card movie="{{item}}" />
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-more" wx:if="{{isLoading}}">
+    <view class="loading-dot"><view></view><view></view><view></view></view>
+    <text>加载中</text>
+  </view>
+  <view class="loading-more" wx:if="{{!hasMore && movieList.length > 0}}">没有更多了</view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!isLoading && movieList.length === 0}}">
+    <text class="empty-icon">{{searchKeyword ? '🔍' : '🎬'}}</text>
+    <text class="empty-title">{{searchKeyword ? '未找到相关电影' : '暂无电影数据'}}</text>
+    <text class="empty-desc">{{searchKeyword ? '换个关键词试试吧' : '稍后再来看看'}}</text>
+  </view>
+</view>

@@ -1,0 +1,172 @@
+<view class="page-detail" wx:if="{{movie}}">
+  <!-- 顶部海报区 -->
+  <view class="hero-section">
+    <image class="hero-bg" src="{{movie.backdrop_url || movie.poster_url}}" mode="aspectFill" />
+    <view class="hero-overlay"></view>
+    <view class="hero-content">
+      <image class="movie-poster" src="{{movie.poster_url}}" mode="aspectFill" />
+      <view class="movie-brief">
+        <text class="movie-title">{{movie.title}}</text>
+        <text class="movie-original-title text-gray" wx:if="{{movie.original_title}}">{{movie.original_title}}</text>
+        <view class="movie-meta">
+          <text>{{movie.year}}</text>
+          <text wx:if="{{movie.duration}}"> · {{movie.duration}}分钟</text>
+          <text wx:if="{{movie.region}}"> · {{movie.region}}</text>
+        </view>
+        <view class="movie-genres">
+          <text class="tag tag-primary" wx:for="{{movie.genres}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评分区 -->
+  <view class="section rating-section">
+    <view class="rating-display">
+      <view class="rating-score">
+        <text class="score-number">{{movie.local_rating || '--'}}</text>
+        <text class="score-total">/10</text>
+      </view>
+      <rating-stars score="{{movie.local_rating || 0}}" max="10" size="medium" readonly />
+      <text class="rating-count text-gray text-sm" wx:if="{{movie.local_rate_count}}">{{movie.local_rate_count}}人评分</text>
+    </view>
+    <view class="rating-actions">
+      <view class="action-btn" bindtap="onShowRatingModal">
+        <text class="action-icon">⭐</text>
+        <text>{{myRating > 0 ? '我的评分 ' + myRating : '评分'}}</text>
+      </view>
+      <view class="action-btn {{isFavorited ? 'active' : ''}}" bindtap="onToggleFavorite">
+        <text class="action-icon">{{isFavorited ? '❤️' : '🤍'}}</text>
+        <text>{{isFavorited ? '已收藏' : '收藏'}}</text>
+      </view>
+      <button class="action-btn share-btn" open-type="share">
+        <text class="action-icon">📤</text>
+        <text>分享</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="section">
+    <view class="section-title">剧情简介</view>
+    <text class="movie-overview">{{movie.overview || '暂无简介'}}</text>
+  </view>
+
+  <!-- 演职人员 -->
+  <view class="section" wx:if="{{movie.cast && movie.cast.length > 0}}">
+    <view class="section-title">演职人员</view>
+    <scroll-view class="cast-scroll" scroll-x enable-flex>
+      <view class="cast-item" wx:for="{{movie.cast}}" wx:key="id">
+        <image class="cast-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <text class="cast-name text-ellipsis">{{item.name}}</text>
+        <text class="cast-role text-gray text-sm text-ellipsis">{{item.character || item.job}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 影片信息 -->
+  <view class="section">
+    <view class="section-title">影片信息</view>
+    <view class="info-list">
+      <view class="info-item" wx:if="{{movie.director}}">
+        <text class="info-label">导演</text>
+        <text class="info-value">{{movie.director}}</text>
+      </view>
+      <view class="info-item" wx:if="{{movie.language}}">
+        <text class="info-label">语言</text>
+        <text class="info-value">{{movie.language}}</text>
+      </view>
+      <view class="info-item" wx:if="{{movie.release_date}}">
+        <text class="info-label">上映日期</text>
+        <text class="info-value">{{movie.release_date}}</text>
+      </view>
+      <view class="info-item" wx:if="{{movie.tmdb_id}}">
+        <text class="info-label">TMDB ID</text>
+        <text class="info-value">{{movie.tmdb_id}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="section">
+    <view class="section-title">
+      <text>评论</text>
+      <text class="text-gray text-sm" wx:if="{{comments.length > 0}}"> ({{comments.length}})</text>
+    </view>
+
+    <!-- 评论输入 -->
+    <view class="comment-input-wrap">
+      <text class="comment-input-icon">💬</text>
+      <input
+        class="comment-input"
+        placeholder="写下你的评论..."
+        value="{{commentText}}"
+        bindinput="onCommentInput"
+        bindconfirm="onSubmitComment"
+      />
+      <view
+        class="comment-submit {{commentText ? 'active' : ''}}"
+        bindtap="onSubmitComment"
+      >发送</view>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-list">
+      <comment-item
+        wx:for="{{comments}}"
+        wx:key="id"
+        comment="{{item}}"
+        bind:like="onLikeComment"
+      />
+    </view>
+
+    <view class="loading-more" wx:if="{{isLoadingComments}}">
+      <view class="loading-dot"><view></view><view></view><view></view></view>
+      <text>加载中</text>
+    </view>
+    <view class="loading-more" wx:if="{{!hasMoreComments && comments.length > 0}}">没有更多评论了</view>
+    <view class="empty-state" wx:if="{{!isLoadingComments && comments.length === 0}}">
+      <text class="empty-icon">💭</text>
+      <text class="empty-title">暂无评论</text>
+      <text class="empty-desc">来说两句吧</text>
+    </view>
+  </view>
+
+  <!-- 评分弹窗 -->
+  <view class="rating-modal" wx:if="{{showRatingModal}}" bindtap="onCloseRatingModal">
+    <view class="rating-modal-content" catchtap style="animation: modal-pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;">
+      <text class="modal-title">为这部电影评分</text>
+      <text class="modal-movie-name">{{movie.title}}</text>
+      <view class="modal-stars">
+        <rating-stars score="{{myRating}}" max="10" size="large" bind:change="onRatingChange" />
+      </view>
+      <text class="modal-score-text">{{myRating > 0 ? myRating + ' 分' : '点击星星评分'}}</text>
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="onCloseRatingModal">取消</view>
+        <view class="modal-btn confirm" bindtap="onSubmitRating">确定</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 骨架屏加载状态 -->
+<view class="loading-page skeleton-detail" wx:if="{{!movie}}">
+  <view class="skeleton skeleton-hero-bg"></view>
+  <view class="skeleton-hero-content">
+    <view class="skeleton skeleton-hero-poster"></view>
+    <view class="skeleton-hero-info">
+      <view class="skeleton" style="width:70%;height:40rpx;"></view>
+      <view class="skeleton" style="width:50%;height:24rpx;margin-top:12rpx;"></view>
+      <view class="skeleton" style="width:80%;height:24rpx;margin-top:12rpx;"></view>
+      <view class="skeleton" style="width:40%;height:24rpx;margin-top:12rpx;"></view>
+    </view>
+  </view>
+  <view class="skeleton-section">
+    <view class="skeleton" style="width:40%;height:32rpx;margin:0 auto;"></view>
+    <view class="skeleton skeleton-score-area"></view>
+    <view class="skeleton" style="width:30%;height:32rpx;margin:24rpx 0 0;"></view>
+    <view class="skeleton" style="width:100%;height:28rpx;margin-top:16rpx;"></view>
+    <view class="skeleton" style="width:100%;height:28rpx;margin-top:16rpx;"></view>
+    <view class="skeleton" style="width:60%;height:28rpx;margin-top:16rpx;"></view>
+  </view>
+</view>

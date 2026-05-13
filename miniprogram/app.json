@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/movie-list/movie-list",
+    "pages/movie-detail/movie-detail",
+    "pages/my/my",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/preference/preference"
+  ],
+  "subpackages": [
+    {
+      "root": "subpackages/admin",
+      "pages": [
+        "movie-manage/movie-manage",
+        "comment-manage/comment-manage",
+        "tmdb-sync/tmdb-sync"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "影视推荐",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#e94560",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "推荐"
+      },
+      {
+        "pagePath": "pages/movie-list/movie-list",
+        "text": "影库"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
